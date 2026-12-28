@@ -134,10 +134,28 @@ The LED is used as a local status indicator. It turns ON when the measured tempe
 ---
 
 # Program
+```
+from machine import Pin
+from time import sleep
+import dht
 
+led = Pin(14, Pin.OUT)
+sensor = dht.DHT22(Pin(15))
+
+while True:
+    sensor.measure()
+    temperature = sensor.temperature()
+    humidity = sensor.humidity()
+
+    print("Temperature:", temperature, "°C")
+    print("Humidity:", humidity, "%")
+    led.toggle()
+    sleep(2)
+```
 
 # Observation
 
+<img width="938" height="965" alt="image" src="https://github.com/user-attachments/assets/5950c8df-aa4d-45b7-befe-99032b63bf92" />
 
 
 # Result
